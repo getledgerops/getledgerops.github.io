@@ -76,11 +76,17 @@ h2{margin:0 0 12px;font-size:clamp(26px,4vw,36px);letter-spacing:-0.5px;line-hei
 .founder h3{margin:0;font-size:24px}
 .founder .role{margin:2px 0 14px;color:var(--accent);font-weight:600}
 .founder p{margin:0 0 14px;color:var(--muted);font-size:16px}
-.creds{margin:18px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px 24px}
+.li{display:inline-flex;align-items:center;gap:8px;margin:0 0 18px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:600;text-decoration:none;color:var(--text);background:var(--card)}
+.li svg{width:16px;height:16px;fill:#0a66c2;flex:none}
+.li:hover{border-color:var(--accent)}
+.creds-box{margin:22px 0 0;padding:20px 22px;border:1px solid var(--line);border-radius:14px;background:var(--bg2)}
+.creds-box h4{margin:0 0 12px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.creds{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px 24px}
 .creds li{padding-left:22px;position:relative;font-size:15px}
 .creds li:before{content:"";position:absolute;left:2px;top:9px;width:9px;height:9px;border-radius:50%;background:var(--accent)}
-.fine{margin:16px 0 0;font-size:13px;color:var(--muted)}
-.li{display:inline-block;margin-top:14px;font-weight:600}
+.creds sup{color:var(--accent);font-weight:700}
+.fine{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.55;color:var(--muted)}
+.fine + .fine{margin-top:6px;padding-top:0;border-top:0}
 .cta{background:var(--navy);color:var(--on-navy);border-radius:16px;padding:48px 24px;text-align:center;border:1px solid var(--line)}
 .cta h2{color:var(--on-navy)}
 .cta p{margin:0 auto 24px;max-width:580px;color:var(--on-navy-muted);font-size:17px}
@@ -238,17 +244,21 @@ footer{border-top:1px solid var(--line)}
       <div>
         <h3>Muhammad Farhan Seriwala</h3>
         <p class="role">Founder, LedgerOps · Karachi, Pakistan</p>
+        <a class="li" href="https://www.linkedin.com/in/muhammad-farhan-seriwala/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>Connect on LinkedIn</a>
         <p>Farhan started his career in 2010 in the corporate finance department of Habib Metropolitan Bank (formerly Habib Bank AG Zurich), working on financing transactions and due diligence. He then moved into US bookkeeping and tax preparation, most recently as a senior tax manager leading a team that prepared books and returns for clients of US CPA firms. He has also taught US taxation to new preparers.</p>
         <p>He founded LedgerOps in December 2026 to give US firms and e-commerce brands an offshore partner they can rely on during their working day.</p>
-        <ul class="creds">
-          <li>Certified QuickBooks ProAdvisor (QuickBooks Online, Levels 1 and 2)</li>
-          <li>PTIN-registered tax return preparer</li>
-          <li>Annual Filing Season Program Record of Completion holder</li>
-          <li>Preparing for the IRS Enrolled Agent exam</li>
-          <li>MBA in Accounting and Finance</li>
-        </ul>
-        <a class="li" href="https://www.linkedin.com/in/muhammad-farhan-seriwala/" target="_blank" rel="noopener">Connect on LinkedIn</a>
-        <p class="fine">The Annual Filing Season Program is a voluntary IRS program. It is not a license or certification and does not mean the IRS endorses LedgerOps. LedgerOps is not a CPA firm and does not provide audit or attest services.</p>
+        <div class="creds-box">
+          <h4>Credentials</h4>
+          <ul class="creds">
+            <li>Certified QuickBooks ProAdvisor (QuickBooks Online, Levels 1 and 2)</li>
+            <li>IRS Annual Filing Season Program Record of Completion<sup>*</sup></li>
+            <li>PTIN-registered tax return preparer</li>
+            <li>Preparing for the IRS Enrolled Agent exam</li>
+            <li>MBA in Accounting and Finance</li>
+          </ul>
+          <p class="fine"><sup>*</sup> The Annual Filing Season Program is a voluntary IRS program. It is not a license or certification and does not mean the IRS endorses LedgerOps.</p>
+          <p class="fine">LedgerOps is not a CPA firm and does not provide audit or attest services.</p>
+        </div>
       </div>
     </div>
   </div>
