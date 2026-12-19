@@ -1,0 +1,11 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Seriwala;Muhammad Farhan;;;
+FN:Muhammad Farhan Seriwala
+ORG:LedgerOps
+TITLE:Founder
+EMAIL;TYPE=INTERNET,WORK:farhan@getledgerops.com
+URL:https://getledgerops.com
+ADR;TYPE=WORK:;;;Karachi;;;Pakistan
+NOTE:Offshore bookkeeping and US tax preparation for CPA firms and e-commerce brands.
+END:VCARD
