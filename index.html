@@ -285,5 +285,22 @@ footer{border-top:1px solid var(--line)}
     <p class="legal">© 2026 LedgerOps. Intuit, QuickBooks, and QuickBooks ProAdvisor are registered trademarks of Intuit Inc., used with permission under the QuickBooks ProAdvisor Agreement. LedgerOps is not affiliated with or endorsed by the IRS.</p>
   </div>
 </footer>
+<a id="to-top" href="#" aria-label="Back to top"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<style>
+#to-top{position:fixed;right:18px;bottom:18px;z-index:50;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#00dab5;color:#01132a;box-shadow:0 6px 18px rgba(1,19,42,.3);text-decoration:none;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .2s,transform .2s,visibility .2s}
+#to-top.show{opacity:1;visibility:visible;transform:none}
+#to-top:hover{background:#2fe6c6}
+#to-top:focus-visible{outline:3px solid #01132a;outline-offset:3px}
+@media (prefers-reduced-motion: reduce){#to-top{transition:none}}
+</style>
+<script>
+(function(){
+  var b=document.getElementById('to-top');
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function upd(){ b.classList.toggle('show', window.scrollY>500); }
+  window.addEventListener('scroll',upd,{passive:true}); upd();
+  b.addEventListener('click',function(e){ e.preventDefault(); window.scrollTo({top:0,behavior:reduce?'auto':'smooth'}); if(history.replaceState) history.replaceState(null,'',location.pathname); });
+})();
+</script>
 </body>
 </html>
