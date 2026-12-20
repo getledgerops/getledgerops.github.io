@@ -4,7 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Muhammad Farhan Seriwala · LedgerOps</title>
+<meta name="claude:search" content="A mobile digital business card for the founder of LedgerOps, a bookkeeping and US tax preparation firm for e-commerce businesses and CPA firms. Visitors can save the contact, email, book a call, visit the website and scan a QR code to share the card. Navy and mint design, like a vCard or contact card page.">
 <meta name="description" content="Muhammad Farhan Seriwala, Founder, LedgerOps. Offshore bookkeeping and tax preparation from Karachi, Pakistan, for US CPA firms and e-commerce brands.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f2f6f8,#000c1c);--card:light-dark(#fff,#0a2342);--ink:light-dark(#01132a,#eef3f8);--mut:light-dark(#52607a,#9fadc4);--line:light-dark(#dfe6ee,#1b2d4a);--acc:light-dark(#008f78,#00dab5);--navy:#01132a;--mint:#00dab5}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -19,7 +22,8 @@ header::after{content:"";position:absolute;right:-90px;bottom:-130px;width:300px
 .pic{display:block;width:104px;height:104px;border-radius:50%;object-fit:cover;margin:32px 0 0;border:3px solid var(--mint);box-shadow:0 8px 24px rgba(0,0,0,.35);background:#c0bfc5}
 h1{margin:16px 0 4px;font-size:clamp(34px,9vw,46px);line-height:1.05;letter-spacing:-1px}
 .role{margin:0;color:var(--mint);font-weight:600;font-size:18px}
-.tag{margin:18px 0 0;color:#a9b6cc;font-size:16px;max-width:30ch}
+.loc{margin:10px 0 0;color:#a9b6cc;font-size:15px}
+.tag{margin:14px 0 0;color:#a9b6cc;font-size:16px;max-width:30ch}
 main{max-width:480px;margin:-64px auto 0;padding:0 16px 40px;position:relative;z-index:2}
 .save{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;border:0;border-radius:14px;background:var(--mint);color:#01132a;font:700 17px Inter,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 10px 30px rgba(1,19,42,.25)}
 .save svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2}
@@ -33,6 +37,11 @@ main{max-width:480px;margin:-64px auto 0;padding:0 16px 40px;position:relative;z
 .list small{font-size:13px;color:var(--mut);font-weight:400}
 .list a:hover{background:color-mix(in srgb,var(--acc) 7%,transparent)}
 .ph{opacity:.55;font-style:italic}
+.list>div.tel{padding:0;gap:0}
+.tel>a:first-child{flex:1;display:flex;align-items:center;gap:14px;padding:14px 18px;min-height:64px;color:var(--ink);text-decoration:none}
+.tel .wa{flex:none;display:flex;align-items:center;gap:6px;margin-right:14px;padding:0 14px;min-height:44px;border-radius:999px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
+.tel .wa svg{width:20px;height:20px}
+.tel a:hover{background:color-mix(in srgb,var(--acc) 7%,transparent)}
 section{margin-top:28px}
 h2{margin:0 0 10px;font-size:15px;color:var(--mut);font-weight:600}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
@@ -53,12 +62,13 @@ footer{margin-top:32px;text-align:center;font-size:13px;color:var(--mut)}
   <img class="pic" src="farhan-seriwala.jpg" width="104" height="104" alt="Muhammad Farhan Seriwala">
   <h1>Muhammad Farhan Seriwala</h1>
   <p class="role">Founder, LedgerOps</p>
-  <p class="tag">Offshore bookkeeping and US tax preparation for CPA firms and e-commerce brands. Karachi, Pakistan, working US business hours.</p>
+  <p class="loc">Karachi, Pakistan · Online during US business hours</p>
+  <p class="tag">Offshore bookkeeping and US tax preparation for CPA firms and e-commerce brands.</p>
 </div></header>
 <main>
   <a class="save" id="save" href="farhan-seriwala-ledgerops.vcf" download="farhan-seriwala-ledgerops.vcf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11 M7 10l5 5 5-5 M5 20h14"/></svg>Save contact</a>
   <p class="note" id="note" aria-live="polite"></p>
-  <div class="list"><a href="mailto:farhan@getledgerops.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z M3 7l9 6 9-6"/></svg><span><small>Email</small>farhan@getledgerops.com</span></a><a href="https://getledgerops.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18 M12 3c3 3.5 3 14.5 0 18 M12 3c-3 3.5-3 14.5 0 18"/></svg><span><small>Website</small>getledgerops.com</span></a><a href="https://ledgerops.zohobookings.com/5028044000000043045" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4z M4 10h16 M8 3v4 M16 3v4"/></svg><span><small>Book a call</small>Free 20-minute intro call</span></a></div>
+  <div class="list"><a href="mailto:farhan@getledgerops.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z M3 7l9 6 9-6"/></svg><span><small>Email</small>farhan@getledgerops.com</span></a><a href="https://ledgerops.zohobookings.com/5028044000000043045" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4z M4 10h16 M8 3v5 M16 3v5"/></svg><span><small>Book a free consultation</small>Pick a 20-minute slot</span></a><a href="https://getledgerops.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18 M12 3c3 3.5 3 14.5 0 18 M12 3c-3 3.5-3 14.5 0 18"/></svg><span><small>Website</small>getledgerops.com</span></a><a href="https://linkedin.com/in/muhammad-farhan-seriwala" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z M8 10v6 M8 7v.5 M12 16v-6 M12 13c0-2 4-3 4 0v3"/></svg><span><small>LinkedIn</small>linkedin.com/in/muhammad-farhan-seriwala</span></a><div class="tel"><a href="tel:+15753458090"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v18H7z M11 18h2"/></svg><span><small>US phone</small>+1 (575) 345-8090</span></a><a class="wa" href="https://wa.me/15753458090" target="_blank" rel="noopener" aria-label="WhatsApp +1 (575) 345-8090"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 1c-1-.5-2-1.5-2.4-2.4l1-1-1-2z"/></svg>WhatsApp</a></div><div class="tel"><a href="tel:+923008233085"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v18H7z M11 18h2"/></svg><span><small>Pakistan phone</small>+92 300 8233085</span></a><a class="wa" href="https://wa.me/923008233085" target="_blank" rel="noopener" aria-label="WhatsApp +92 300 8233085"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 1c-1-.5-2-1.5-2.4-2.4l1-1-1-2z"/></svg>WhatsApp</a></div></div>
   <section><h2>How I help</h2><ul class="chips"><li>Monthly bookkeeping</li><li>Sales and inventory reconciliation</li><li>US tax return preparation</li><li>Overflow support for CPA and EA firms</li></ul></section>
   <section><h2>Credentials</h2><ul class="creds"><li>Certified QuickBooks ProAdvisor (QuickBooks Online, Levels 1 and 2)</li><li>PTIN-registered tax return preparer</li><li>Annual Filing Season Program Record of Completion holder</li></ul></section>
   <section><button class="qrb" id="qrb" aria-expanded="false" aria-controls="qr">Show QR code to share this card</button>
@@ -67,19 +77,15 @@ footer{margin-top:32px;text-align:center;font-size:13px;color:var(--mut)}
 </main>
 <script>
 {
-const VCF = "BEGIN:VCARD\r\nVERSION:3.0\r\nN:Seriwala;Muhammad Farhan;;;\r\nFN:Muhammad Farhan Seriwala\r\nORG:LedgerOps\r\nTITLE:Founder\r\nEMAIL;TYPE=INTERNET,WORK:farhan@getledgerops.com\r\nURL:https://getledgerops.com\r\nADR;TYPE=WORK:;;;Karachi;;;Pakistan\r\nNOTE:Offshore bookkeeping and US tax preparation for CPA firms and e-commerce brands.\r\nEND:VCARD\r\n", NAME = "farhan-seriwala-ledgerops.vcf";
+
 const save = document.getElementById("save"), note = document.getElementById("note");
 const qrb = document.getElementById("qrb"), qr = document.getElementById("qr");
-let dl = null;
 const inViewer = !!window.claude;
-if (inViewer) window.claude.use("downloads").then(d => { dl = d; }).catch(() => {});
+if (inViewer) document.querySelectorAll('a[href^="tel:"]').forEach(a => { a.target = "_blank"; a.rel = "noopener"; });
 save.addEventListener("click", ev => {
-  if (!inViewer) return; // on your own website the link downloads the .vcf file directly
+  if (!inViewer) return; // on your own website the link downloads the .vcf contact file directly
   ev.preventDefault();
-  note.textContent = "";
-  if (!dl) { note.textContent = "Saving works on the live card at getledgerops.com/card."; return; }
-  dl.save({ filename: NAME, data: VCF }).then(() => { note.textContent = "Contact file saved."; })
-    .catch(() => { note.textContent = "The contact file was not saved."; });
+  note.textContent = "Save contact works on the live card at getledgerops.com/card. This preview inside Claude can't save contact files.";
 });
 qrb.addEventListener("click", () => {
   const on = qr.classList.toggle("on");
