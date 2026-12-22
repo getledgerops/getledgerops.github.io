@@ -32,13 +32,50 @@ ul{padding-left:22px}
 footer{border-top:1px solid var(--line)}
 .foot{max-width:760px;margin:0 auto;padding:24px 16px;color:var(--muted);font-size:13px}
 </style>
+<style id="site-chrome">
+header{background:var(--navy)}
+header .top{max-width:1040px;margin:0 auto;padding:18px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header .logo{display:flex;align-items:center;text-decoration:none}
+header .logo img{display:block;height:36px;width:auto}
+nav.main{display:flex;gap:18px;font-size:15px;flex-wrap:wrap;align-items:center}
+nav.main a{color:#a9b6cc;text-decoration:none}
+nav.main a:hover,nav.main a[aria-current="page"]{color:#fff}
+nav.main a.book{color:#0a1626;background:#22b194;padding:8px 14px;border-radius:8px;font-weight:700}
+.menu-btn{display:none;background:transparent;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:8px;padding:9px 14px;font:inherit;font-size:15px;font-weight:600;cursor:pointer;min-height:44px}
+@media (max-width:760px){.js .menu-btn{display:inline-block}.js nav.main{display:none;width:100%;flex-direction:column;align-items:stretch;gap:0;padding-top:8px}.js nav.main.open{display:flex}.js nav.main a{padding:12px 4px;border-top:1px solid rgba(255,255,255,.08);font-size:16px}.js nav.main a.book{margin-top:10px;text-align:center;padding:13px 14px}}
+footer{border-top:1px solid var(--line)}
+footer .foot{max-width:1040px;margin:0 auto;padding:28px 16px;color:var(--muted);font-size:14px}
+.foot .row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.foot a{color:var(--muted)}
+.foot strong{color:var(--text);letter-spacing:3px}
+.foot strong b{color:var(--accent)}
+.legal{margin:18px 0 0;font-size:12.5px;line-height:1.55}
+#to-top{position:fixed;right:18px;bottom:18px;z-index:50;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#22b194;color:#0a1626;box-shadow:0 6px 18px rgba(1,19,42,.3);text-decoration:none;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .2s,transform .2s,visibility .2s}
+#to-top.show{opacity:1;visibility:visible;transform:none}
+@media (prefers-reduced-motion: reduce){#to-top{transition:none}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<header><div class="top">
-  <a class="logo" href="/" aria-label="LedgerOps home"><img src="/brand/ledgerops-lockup-on-dark-tight.svg" width="181" height="36" alt=""></a>
-  <a class="back" href="/">Back to home</a>
-</div></header>
-<main>
+<a class="skip" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<header>
+  <div class="top">
+    <a class="logo" href="/" aria-label="LedgerOps home">
+      <img src="/brand/ledgerops-lockup-on-dark-tight.svg" width="181" height="36" alt="">
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav">Menu</button>
+    <nav class="main" id="mainnav" aria-label="Main">
+      <a href="/#services">Services</a>
+      <a href="/cpa-firm-support/">For CPA firms</a>
+      <a href="/quickbooks-cleanup/">QuickBooks cleanup</a>
+      <a href="/samples/">Sample work</a>
+      <a href="/#about">About</a>
+      <a href="/articles/">Articles</a>
+      <a class="book" href="https://ledgerops.zohobookings.com/5028044000000043045" target="_blank" rel="noopener">Book a call</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
 <h1>Privacy Notice</h1>
 <p class="eff">Effective December 19, 2026</p>
 
@@ -81,6 +118,37 @@ footer{border-top:1px solid var(--line)}
 <h2>Contact</h2>
 <p>LedgerOps, Karachi, Pakistan<br><a href="mailto:hello@getledgerops.com">hello@getledgerops.com</a></p>
 </main>
-<footer><div class="foot">© 2026 LedgerOps · <a href="/">getledgerops.com</a></div></footer>
+<footer>
+  <div class="foot">
+    <div class="row">
+      <div><strong>LEDGER<b>OPS</b></strong> · Offshore bookkeeping and tax prep · Karachi, Pakistan · Serving US clients during US business hours</div>
+      <div><a href="mailto:hello@getledgerops.com">hello@getledgerops.com</a> · <a href="/cpa-firm-support/">CPA firm support</a> · <a href="/quickbooks-cleanup/">QuickBooks cleanup</a> · <a href="/samples/">Sample work</a> · <a href="/security/">Security</a> · <a href="/privacy/">Privacy</a> · <a href="/articles/">Articles</a> · <a href="https://www.linkedin.com/company/getledgerops" target="_blank" rel="noopener">LinkedIn</a></div>
+    </div>
+    <p class="legal">© 2026 LedgerOps. LedgerOps is not a CPA firm and does not provide audit or attest services. Intuit, QuickBooks, and QuickBooks ProAdvisor are registered trademarks of Intuit Inc., used with permission under the QuickBooks ProAdvisor Agreement. LedgerOps is not affiliated with or endorsed by the IRS.</p>
+  </div>
+</footer>
+<a id="to-top" href="#" aria-label="Back to top"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<script>
+(function(){
+  var m=document.querySelector('.menu-btn'),n=document.getElementById('mainnav');
+  if(m&&n){m.addEventListener('click',function(){var o=n.classList.toggle('open');m.setAttribute('aria-expanded',o?'true':'false');});
+    n.addEventListener('click',function(e){if(e.target.tagName==='A'){n.classList.remove('open');m.setAttribute('aria-expanded','false');}});}
+  var b=document.getElementById('to-top');
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function upd(){b.classList.toggle('show',window.scrollY>500);}
+  window.addEventListener('scroll',upd,{passive:true});upd();
+  b.addEventListener('click',function(e){e.preventDefault();window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});if(history.replaceState)history.replaceState(null,'',location.pathname);});
+  var f=document.getElementById('enq');
+  if(f){f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var g=function(i){return (document.getElementById(i).value||'').trim();};
+    if(!g('f-name')||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(g('f-email'))){var bad=!g('f-name')?'f-name':'f-email';document.getElementById(bad).focus();document.getElementById(bad).setAttribute('aria-invalid','true');return;}
+    var subj='Website enquiry: '+g('f-type')+(g('f-company')?' ('+g('f-company')+')':'');
+    var body='Name: '+g('f-name')+'\nBusiness email: '+g('f-email')+'\nCompany: '+g('f-company')+'\nSupport needed: '+g('f-type')+'\n\n'+g('f-msg');
+    window.location.href='mailto:hello@getledgerops.com?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
+    var ok=document.getElementById('enq-ok'); if(ok) ok.style.display='block';
+  });}
+})();
+</script>
 </body>
 </html>
