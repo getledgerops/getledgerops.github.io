@@ -73,6 +73,7 @@ a.card:hover{border-color:var(--accent)}
 .founder h3{margin:0;font-size:24px}
 .founder .role{margin:2px 0 14px;color:var(--accent);font-weight:600}
 .founder p{margin:0 0 14px;color:var(--muted);font-size:16px}
+@media (min-width:641px){#about h2+.founder{margin-top:28px}}
 .li{display:inline-flex;align-items:center;gap:8px;margin:0 0 18px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:600;text-decoration:none;color:var(--text);background:var(--card)}
 .li svg{width:16px;height:16px;fill:#0a66c2;flex:none}
 .li:hover{border-color:var(--accent)}
