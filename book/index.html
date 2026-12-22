@@ -20,7 +20,7 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/favicon-180.png">
-<link rel="stylesheet" href="/assets/site.css?v=3">
+<link rel="stylesheet" href="/assets/site.css?v=4">
 <script>document.documentElement.classList.add('js')</script>
 
 </head>
@@ -33,6 +33,7 @@
     </a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mainnav">Menu</button>
     <nav class="main" id="mainnav" aria-label="Main">
+      <a href="/">Home</a>
       <a href="/#services">Services</a>
       <a href="/cpa-firm-support/">For CPA firms</a>
       <a href="/quickbooks-cleanup/">QuickBooks cleanup</a>
@@ -52,7 +53,7 @@
     <p class="lead">Pick a time that suits you. The calendar shows times in your own time zone, and you'll get a confirmation email with the video link.</p>
     <div class="book-frame">
       <div class="book-loader" id="book-loader" role="status" aria-live="polite">
-        <img src="/brand/ledgerops-logo-circle-512.png" width="96" height="96" alt="LedgerOps">
+        <img src="/brand/ledgerops-logo-circle-512.png" width="168" height="168" alt="LedgerOps">
         <div class="spin" aria-hidden="true"></div>
         <p>Loading available times…</p>
         <p class="slow" id="book-slow">Taking a while? <a href="https://ledgerops.zohobookings.com/5028044000000043045" target="_blank" rel="noopener">Open the booking page in a new tab</a>.</p>
@@ -67,9 +68,9 @@
 (function(){
   var f=document.getElementById('book-iframe'),l=document.getElementById('book-loader'),s=document.getElementById('book-slow');
   function done(){l.classList.add('gone');}
-  f.addEventListener('load',function(){setTimeout(done,4500);});
-  setTimeout(function(){s.style.display='block';},9000);
-  setTimeout(done,20000);
+  f.addEventListener('load',function(){setTimeout(done,8000);});
+  setTimeout(function(){s.style.display='block';},14000);
+  setTimeout(done,25000);
 })();
 </script>
 
