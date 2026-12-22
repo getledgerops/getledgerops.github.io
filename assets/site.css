@@ -129,7 +129,9 @@ footer{border-top:1px solid var(--line)}
 #to-top.show{opacity:1;visibility:visible;transform:none}
 #to-top:hover{background:#2ec4a3}
 @media (prefers-reduced-motion: reduce){#to-top{transition:none}html{scroll-behavior:auto}}
-form.enq [aria-invalid="true"]{border-color:#c0392b;outline:2px solid #c0392b}
+form.enq [aria-invalid="true"],form.enq [aria-invalid="true"]:focus{border-color:#c0392b;outline:2px solid #c0392b}
+form.enq .err{display:none;font-size:14px;color:#c0392b;font-weight:600;margin:0}
+form.enq .err.show{display:block}
 .book-wrap{max-width:980px}
 .book-frame{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;min-height:720px}
 .book-frame iframe{display:block;width:100%;height:760px;border:0;background:#fff}
