@@ -20,9 +20,9 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/favicon-180.png">
-<link rel="stylesheet" href="/assets/site.css?v=4">
+<link rel="stylesheet" href="/assets/site.css?v=5">
 <script>document.documentElement.classList.add('js')</script>
-
+<link rel="preconnect" href="https://ledgerops.zohobookings.com">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -54,8 +54,9 @@
     <div class="book-frame">
       <div class="book-loader" id="book-loader" role="status" aria-live="polite">
         <img src="/brand/ledgerops-logo-circle-512.png" width="168" height="168" alt="LedgerOps">
-        <div class="spin" aria-hidden="true"></div>
-        <p>Loading available times…</p>
+        <p class="bl-step" id="bl-step">Connecting to our calendar…</p>
+        <div class="bl-bar" aria-hidden="true"><span id="bl-fill"></span></div>
+        <div class="bl-tip"><span class="bl-tip-label">While you wait</span><p id="bl-tip">On the call, we'll talk through your workload, software and deadlines.</p></div>
         <p class="slow" id="book-slow">Taking a while? <a href="https://ledgerops.zohobookings.com/5028044000000043045" target="_blank" rel="noopener">Open the booking page in a new tab</a>.</p>
       </div>
       <iframe id="book-iframe" title="Book a call with LedgerOps" src="https://ledgerops.zohobookings.com/portal-embed#/5028044000000043045" loading="eager"></iframe>
@@ -66,8 +67,21 @@
 </main>
 <script>
 (function(){
-  var f=document.getElementById('book-iframe'),l=document.getElementById('book-loader'),s=document.getElementById('book-slow');
-  function done(){l.classList.add('gone');}
+  var f=document.getElementById('book-iframe'),l=document.getElementById('book-loader'),s=document.getElementById('book-slow'),
+      st=document.getElementById('bl-step'),fill=document.getElementById('bl-fill'),tip=document.getElementById('bl-tip');
+  var steps=["Connecting to our calendar…","Loading available times…","Showing times in your time zone…","Almost ready…"];
+  var tips=["On the call, we'll talk through your workload, software and deadlines.",
+            "It helps to have a rough idea of volume: returns, clients or months of books.",
+            "You'll get a confirmation email with the video link.",
+            "The call is free and there's no obligation."];
+  var t0=Date.now(),EXP=9000,finished=false,ti=0;
+  function done(){if(finished)return;finished=true;fill.style.width='100%';st.textContent='Ready';setTimeout(function(){l.classList.add('gone');},350);}
+  (function tick(){if(finished)return;var e=Date.now()-t0;
+    fill.style.width=Math.min(94,94*(1-Math.exp(-2.2*e/EXP)))+'%';
+    st.textContent=steps[Math.min(steps.length-1,Math.floor(e/2400))];
+    setTimeout(tick,200);})();
+  var rot=setInterval(function(){if(finished){clearInterval(rot);return;}tip.classList.add('fade');
+    setTimeout(function(){ti=(ti+1)%tips.length;tip.textContent=tips[ti];tip.classList.remove('fade');},300);},3200);
   f.addEventListener('load',function(){setTimeout(done,8000);});
   setTimeout(function(){s.style.display='block';},14000);
   setTimeout(done,25000);
