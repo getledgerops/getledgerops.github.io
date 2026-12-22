@@ -266,6 +266,7 @@
         <button class="btn-main" type="submit">Send enquiry</button>
         <p class="ok" id="enq-ok">Your email app should open with the message ready to send. If it doesn't, write to hello@getledgerops.com.</p>
       </form>
+      <script>document.getElementById('enq').addEventListener('input',function(e){if(e.target.removeAttribute)e.target.removeAttribute('aria-invalid');});</script>
     </div>
   </div>
 </section>
