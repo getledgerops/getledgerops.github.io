@@ -20,7 +20,7 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/favicon-180.png">
-<link rel="stylesheet" href="/assets/site.css?v=7">
+<link rel="stylesheet" href="/assets/site.css?v=8">
 <script>document.documentElement.classList.add('js')</script>
 
 </head>
@@ -137,10 +137,14 @@
           </select></label>
         <label>What do you need?<textarea id="f-msg" name="message" placeholder="For example: 20 individual returns in February, or 8 months of QuickBooks to catch up."></textarea></label>
         <p class="hint">Please don't include Social Security numbers or client tax documents here.</p>
+        <p class="err" id="enq-err" role="alert"></p>
         <button class="btn-main" type="submit">Send enquiry</button>
         <p class="ok" id="enq-ok">Your email app should open with the message ready to send. If it doesn't, write to hello@getledgerops.com.</p>
       </form>
-      <script>document.getElementById('enq').addEventListener('input',function(e){if(e.target.removeAttribute)e.target.removeAttribute('aria-invalid');});</script>
+      <script>(function(){var f=document.getElementById('enq'),e=document.getElementById('enq-err');
+f.addEventListener('input',function(ev){if(ev.target.removeAttribute)ev.target.removeAttribute('aria-invalid');e.classList.remove('show');});
+f.addEventListener('submit',function(){var n=document.getElementById('f-name').value.trim(),m=document.getElementById('f-email').value.trim();
+var msg=!n?'Please add your name.':(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)?'Please add a valid business email.':'');e.textContent=msg;e.classList.toggle('show',!!msg);});})();</script>
     </div>
   </div>
 </section>
